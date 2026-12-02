@@ -26,6 +26,12 @@ test('unconfigured key yields explicit no-assessment result',async()=>{
 test('invalid payload is blocked before hitting risk provider',async()=>{
  const r=await execute('POST',{kind:'wallet',address:'0x123',chain:'eth'});assert.equal(r.statusCode,400)
 });
+test('Webacy plan access denied is explained instead of fabricated risk',async()=>{
+ const prev=process.env.WEBACY_API_KEY; const original=global.fetch;
+ process.env.WEBACY_API_KEY='mock-key-test-only'; global.fetch=async()=>({ok:false,status:403});
+ try{const r=await execute('POST',{kind:'url',url:'https://example.org'});assert.equal(r.statusCode,403);assert.equal(r.value.ok,false);assert.match(r.value.error,/did not authorize/)}
+ finally{global.fetch=original;if(prev)process.env.WEBACY_API_KEY=prev;else delete process.env.WEBACY_API_KEY}
+});
 test('Webacy contract receives key server-side, returns source data without invented scores',async()=>{
  const prev=process.env.WEBACY_API_KEY;const old=global.fetch;process.env.WEBACY_API_KEY='mock-key-test-only';
  let req;global.fetch=async (url,options)=>{req={url,options};return {ok:true,text:async()=>JSON.stringify({riskScore:35,tags:['test-only']})}};

@@ -24,7 +24,7 @@ Open http://localhost:3000. No dependencies are required. The demo server implem
 
 Connect this repository to Vercel and use the standard root configuration; `index.html` is static and `api/check.js` is a serverless Node.js function. Set `WEBACY_API_KEY` **only** via encrypted server-side environment variables after the key is issued, account limits and commercial rights are verified. Do not commit credentials.
 
-Without a key, `GET /api/check` reports `configured:false`, and scan requests return `503` explaining that no risk determination was made.
+Without a key, `GET /api/check` reports `configured:false`, and scan requests return `503` explaining that no risk determination was made. Verified on 2026-12-02: the private preview with an encrypted API key successfully screened a Webacy documentation example Ethereum address (HTTP 200, 5 CU). The Webacy DEMO tier had 500 CU per billing cycle and showed 495 remaining after that success. URL screening POST returned 403 (not authorized on current plan); do not claim URL scanning works until approved. The public production alias intentionally does not have a Webacy key to prevent unrestricted use of the free quota.
 
 **Security limitations:** the per-instance in-memory limit is only best-effort. Before enabling a paid or high-volume key on a public deployment, add persistent per-user usage quotas, bot mitigation, monitoring and a cost cap. This preview is not a payment system. If deployed under a Vercel Hobby plan, treat it as non-commercial until upgraded to a plan permitted for commercial use.
 

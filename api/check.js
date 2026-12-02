@@ -72,6 +72,7 @@ async function handler(req,res) {
       signal:AbortSignal.timeout(9000),
       redirect:'error'
     });
+    if(response.status===403)return send(res,403,{ok:false,error:'Webacy did not authorize this endpoint for the current API plan. No safety assessment was made.'});
     if(!response.ok)return send(res,502,{ok:false,error:'Risk provider temporarily unavailable ('+response.status+'). No assessment made.'});
     const raw=await response.text();
     if(raw.length>150000)return send(res,502,{ok:false,error:'Risk provider response exceeded safety limit.'});
