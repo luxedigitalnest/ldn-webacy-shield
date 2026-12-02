@@ -6,7 +6,7 @@ An independent LuxeDigitalNest developer prototype for read-only wallet risk int
 
 - Responsive, accessible wallet/address and URL risk interface.
 - EVM address validation and network allowlist.
-- Server-side API integration (`GET /addresses/{address}/quick-profile` and `POST /url/check`), following [Webacy documentation](https://docs.webacy.com/guides/dapp-browser-security).
+- Server-side API integration (`GET /addresses/{address}` and `POST /url/check`), following [Webacy documentation](https://docs.webacy.com/guides/dapp-browser-security).
 - API key remains server-side; URL scanning sends links only to Webacy without opening them.
 - Input validation, request-size cap, upstream timeouts, disabled caching and error states.
 - Node.js tests use deterministic *mock* responses and never misrepresent these as live Webacy scores.

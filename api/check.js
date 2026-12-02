@@ -25,7 +25,7 @@ function validate(body) {
   if (body.kind === 'wallet') {
     if (typeof body.address !== 'string' || !ADDRESS.test(body.address)) return {error:'Invalid Ethereum-format address.'};
     if (!CHAINS.has(body.chain)) return {error:'Unsupported network.'};
-    return {path:'/addresses/'+encodeURIComponent(body.address)+'/quick-profile?chain='+encodeURIComponent(body.chain), method:'GET'};
+    return {path:'/addresses/'+encodeURIComponent(body.address)+'?chain='+encodeURIComponent(body.chain), method:'GET'};
   }
   if (body.kind === 'url') {
     if (typeof body.url !== 'string' || body.url.length > 1000) return {error:'URL is missing or too long.'};
